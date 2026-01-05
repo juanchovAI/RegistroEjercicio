@@ -1,0 +1,273 @@
+:root {
+  --bg: #0b0d12;
+  --panel: #111a2b;
+  --panel2: #0f1420;
+  --border: rgba(255,255,255,0.08);
+  --text: #e9edf5;
+  --muted: rgba(233,237,245,0.65);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* Layout */
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+/* Desktop sidebar wrapper */
+.sidebarDesktop { display: block; }
+
+/* Sidebar (desktop) */
+.sidebar {
+  background: var(--panel2);
+  border-right: 1px solid var(--border);
+  padding: 12px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Mobile topbar (hidden on desktop) */
+.topbarMobile {
+  display: none;
+}
+
+/* Main */
+.main {
+  padding: 16px;
+}
+
+/* Common */
+.stack { display: grid; gap: 14px; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.big { font-size: 26px; font-weight: 700; }
+.muted { color: var(--muted); }
+
+/* Nav item */
+.navitem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.navitem:hover { background: rgba(255,255,255,0.06); }
+.navitem.active { background: rgba(255,255,255,0.10); }
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 10px 0;
+}
+
+/* Avatars */
+.avatar, .avatarBig {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.avatarBig { width: 48px; height: 48px; }
+
+.avatar img, .avatarBig img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Metrics grid */
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Tables */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table th, .table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+/* Header */
+.headerRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Buttons */
+.iconBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+.iconBtn:hover { background: rgba(255,255,255,0.08); }
+
+/* Drawer */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 40;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(86vw, 360px);
+  height: 100vh;
+  background: var(--panel2);
+  border-right: 1px solid var(--border);
+  z-index: 50;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.drawerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.drawerTitle {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.menuList { /* mismo contenido que sidebar, pero sin sticky */
+  display: block;
+}
+
+/* Tablet & Mobile */
+@media (max-width: 1023px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  /* Oculta sidebar desktop */
+  .sidebarDesktop { display: none; }
+
+  /* Muestra topbar */
+  .topbarMobile {
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--panel2);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .topbarTitle {
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .main { padding: 12px; }
+  .grid { grid-template-columns: 1fr; }
+
+  /* tables -> cards */
+  .table thead { display: none; }
+
+  .table tr {
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    background: var(--panel);
+  }
+
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    border: none;
+    padding: 6px 0;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+  }
+}
+
+/* Card roja para deuda */
+.cardDanger {
+  background: rgba(255, 70, 70, 0.14);
+  border: 1px solid rgba(255, 70, 70, 0.35);
+}
+
+.cardDangerTitle {
+  color: rgba(255, 210, 210, 0.9);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cardDangerValue {
+  margin-top: 6px;
+  font-size: 28px;
+  font-weight: 800;
+  color: rgba(255, 235, 235, 1);
+}
+
+.cardDangerSub {
+  margin-top: 4px;
+  color: rgba(255, 210, 210, 0.75);
+  font-size: 12px;
+}
+
+/* Card verde para deuda saldada */
+.cardSuccess {
+  background: rgba(60, 200, 120, 0.14);
+  border: 1px solid rgba(60, 200, 120, 0.35);
+}
