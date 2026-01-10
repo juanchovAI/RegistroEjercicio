@@ -23,7 +23,8 @@ export function sumMetrics(registros) {
     totalCalorias += Number(r.calorias || 0);
     totalTiempo += Number(r.tiempo || 0);
   }
-
+ 
+  totalTiempo = (totalTiempo/0.60).toFixed(2)
   return { totalCalorias, totalTiempo };
 }
 
