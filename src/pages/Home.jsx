@@ -99,7 +99,6 @@ export default function Home() {
         <StatCard
           title="Tiempo total"
           value={ formatMinutesToHM(totals.totalTiempo)}
-          subtitle="(Horas)"
         />
         <StatCard title="Sesiones" value={registros.length} />
 
