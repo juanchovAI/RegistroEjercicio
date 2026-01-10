@@ -24,8 +24,15 @@ export function sumMetrics(registros) {
     totalTiempo += Number(r.tiempo || 0);
   }
  
-  totalTiempo = (totalTiempo/0.60).toFixed(2)
   return { totalCalorias, totalTiempo };
+}
+
+export function formatMinutesToHM(totalMinutos) {
+  const horas = Math.floor(totalMinutos / 60);
+  const minutos = Math.floor(totalMinutos % 60);
+
+  if (horas === 0) return `${minutos} min`;
+  return `${horas} h ${minutos} min`;
 }
 
 export function weeklyMetrics(registros) {

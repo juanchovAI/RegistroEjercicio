@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { formatDateHuman } from "../utils/dates";
+import { formatMinutesToHM } from "../utils/metrics";
 
 export default function RecordsTable({ registros }) {
   const sorted = useMemo(() => {
@@ -25,7 +26,7 @@ export default function RecordsTable({ registros }) {
               <tr key={r.id}>
                 <td data-label="Fecha">{formatDateHuman(r.fecha)}</td>
                 <td data-label="Calorías">{r.calorias}</td>
-                <td data-label="Tiempo">{r.tiempo}</td>
+                <td data-label="Tiempo">{formatMinutesToHM(r.tiempo)}</td>
               </tr>
             ))}
 

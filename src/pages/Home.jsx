@@ -9,7 +9,7 @@ import {
 import Loading from "../components/Loading";
 import ErrorState from "../components/ErrorState";
 import StatCard from "../components/StatCard";
-import { sumMetrics, weeklyMetrics } from "../utils/metrics";
+import { formatMinutesToHM, sumMetrics, weeklyMetrics } from "../utils/metrics";
 import { formatWeekLabel } from "../utils/dates";
 import SessionsBarChart from "../components/SessionsBarChart";
 
@@ -98,7 +98,7 @@ export default function Home() {
         <StatCard title="Calorías totales" value={totals.totalCalorias} />
         <StatCard
           title="Tiempo total"
-          value={totals.totalTiempo}
+          value={ formatMinutesToHM(totals.totalTiempo)}
           subtitle="(Horas)"
         />
         <StatCard title="Sesiones" value={registros.length} />
@@ -132,7 +132,7 @@ export default function Home() {
                   <td data-label="Semana">{formatWeekLabel(w.weekStart)}</td>
                   <td data-label="Sesiones">{w.sesiones}</td>
                   <td data-label="Calorías">{w.totalCalorias}</td>
-                  <td data-label="Tiempo">{w.totalTiempo}</td>
+                  <td data-label="Tiempo">{ formatMinutesToHM(w.totalTiempo)}</td>
                 </tr>
               ))}
 

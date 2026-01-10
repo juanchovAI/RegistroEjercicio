@@ -10,7 +10,7 @@ import Loading from "../components/Loading";
 import ErrorState from "../components/ErrorState";
 import StatCard from "../components/StatCard";
 import RecordsTable from "../components/RecordsTable";
-import { sumMetrics, weeklyMetrics } from "../utils/metrics";
+import { formatMinutesToHM, sumMetrics, weeklyMetrics } from "../utils/metrics";
 import { formatWeekLabel } from "../utils/dates";
 
 const formatCOP = (value) =>
@@ -81,7 +81,7 @@ export default function Participant() {
       {/* Métricas + nueva card roja de deuda */}
       <div className="grid">
         <StatCard title="Calorías" value={totals.totalCalorias} />
-        <StatCard title="Tiempo" value={totals.totalTiempo} />
+        <StatCard title="Tiempo" value={formatMinutesToHM(totals.totalTiempo)} />
         <StatCard title="Sesiones" value={registros.length} />
 
         {/* 👇 NUEVA CARD */}
@@ -120,7 +120,7 @@ export default function Participant() {
                   <td data-label="Semana">{formatWeekLabel(w.weekStart)}</td>
                   <td data-label="Sesiones">{w.sesiones}</td>
                   <td data-label="Calorías">{w.totalCalorias}</td>
-                  <td data-label="Tiempo">{w.totalTiempo}</td>
+                  <td data-label="Tiempo">{formatMinutesToHM(w.totalTiempo)}</td>
                 </tr>
               ))}
 
